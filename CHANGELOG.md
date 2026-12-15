@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added an optional rotary encoder input (HW-040 / KY-040) in place of the three buttons, selected at build time with `BOARD_INPUT` in `main/board.h`. The three-button build remains the default and is unchanged.
+
 ## v0.7.0 — November 27, 2026
 
 - Added OLED-initiated PROFINET DCP Identify All discovery on the local Ethernet segment. Discovery works without an IPv4 address on the tester's wired interface. Passive LLDP/CDP remains available under Switch Info.

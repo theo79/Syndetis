@@ -1,5 +1,6 @@
 #include "buttons.h"
 #include "board.h"
+#if BOARD_INPUT == INPUT_BUTTONS
 #include "button_logic.h"
 #include <stdbool.h>
 #include "driver/gpio.h"
@@ -40,3 +41,4 @@ uint8_t buttons_poll(int64_t now_ms)
 }
 
 void buttons_set_repeat(bool enabled) { state.repeat_enabled = enabled; }
+#endif

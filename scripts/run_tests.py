@@ -10,6 +10,7 @@ cases={
 'ota_adapter':['-Itests/ota_stubs','-Imain','main/ota_engine.c','main/ota_http_policy.c','tests/ota_adapter_test.c'],
 'ota':['-Imain','main/ota_http_policy.c','main/ota_engine.c','tests/ota_engine_test.c'],
 'core':['-Imain','main/neighbors.c','main/button_logic.c','tests/core_test.c'],
+'encoder':['-Imain','main/encoder_logic.c','tests/encoder_test.c'],
 'profinet_codec':['-Imain','main/profinet_dcp.c','tests/profinet_dcp_test.c'],
 'profinet_session':['-DTEST_RUNTIME_TASK','-Itests/m4_stubs','-Itests/host_stubs','-Imain','main/profinet.c','main/profinet_dcp.c','tests/profinet_session_test.c'],
 'ui':['-Itests/host_stubs','-Imain','main/neighbors.c','main/network_policy.c','main/manual_ipv4.c','main/ota_engine.c','main/profinet_dcp.c','tests/ui_test.c'],

@@ -79,7 +79,7 @@ By default, Syndetis does not start an IPv4 diagnostic session until you explici
 
 ### Navigation
 
-Use UP and DOWN to move through menus, press OK to select, and hold OK for approximately 500 ms to go back. Numeric editors support button repeat.
+Use UP and DOWN to move through menus, press OK to select, and hold OK for approximately 500 ms to go back. Numeric editors support button repeat. A unit built with the [optional rotary encoder](#optional-rotary-encoder-input) uses the knob instead.
 
 Main menu order in v0.7.0 is **Link & IP**, **Switch Info**, **PROFINET**, **Network Tests**, **Device Info**, **Web Access**, **About**, **Settings**, **Diagnostic Report**.
 
@@ -198,6 +198,32 @@ Each GPIO input should be held HIGH through its own **10 kΩ pull-up to the WT32
 **Important:** Check the actual WT32-ETH01 module pin labels before making connections; the diagram is a simplified overview, not a pin-position-accurate schematic. Use only a suitable regulated 5V power source on the 5V input, and verify polarity and common ground before powering on. Never apply 5V to a GPIO or the 3.3V rail. GPIO5 is a boot-strapping pin on the ESP32; avoid holding OK during reset or power-up. The present prototype uses a power bank; it has no integrated battery charging circuit.
 
 This is still prototype hardware; a custom PCB and enclosure are potential future improvements.
+
+### Optional: rotary encoder input
+
+A rotary encoder module with a push switch (HW-040 / KY-040) can be fitted in place of the three buttons and their pull-up resistors. It uses the same three GPIOs and the menus behave the same way. The three-button build remains the default.
+
+To build for the encoder, set `BOARD_INPUT` to `INPUT_ENCODER` in [`main/board.h`](main/board.h):
+
+```c
+#define BOARD_INPUT INPUT_ENCODER
+```
+
+![Syndetis wiring overview with a rotary encoder in place of the buttons](docs/images/wiring_simple_encoder.png)
+
+The overview was drawn from an `ESP32-ETH01 V1.4` board, a WT32-ETH01 clone, and uses its printed labels: `CFG` is GPIO32, `485_EN` is GPIO33, and `RXD` is GPIO5.
+
+| Encoder pin | WT32-ETH01 connection | Notes |
+| --- | --- | --- |
+| CLK | GPIO39 | Pulled up by the module's 10 kΩ resistor |
+| DT | GPIO36 | Pulled up by the module's 10 kΩ resistor |
+| SW | GPIO5 | Firmware enables the internal pull-up |
+| + | 3.3V | Not 5V |
+| GND | GND | |
+
+**Connect `+` to the 3.3V rail, not to 5V**, otherwise the module's pull-ups put 5V on the GPIOs. GPIO36 and GPIO39 have no internal pull-ups, so a bare encoder without the carrier board needs a 10 kΩ resistor from each of CLK and DT to 3.3V. GPIO5 is a boot-strapping pin; avoid pressing the knob during reset or power-up.
+
+Turn clockwise to move down a menu and counter-clockwise to move up. Press the knob to select, and hold it for approximately 500 ms to go back. In numeric editors, clockwise increases the value and a fast turn steps it five at a time. If the direction is reversed on your module, swap the CLK and DT wires or set `ENCODER_REVERSE` to 1 in `main/board.h`. **Device Info** lists the input pins for the build that is running.
 
 ### First installation and smoke test
 

@@ -117,11 +117,19 @@ static void device_lines(void)
     add_line("I2C ACK: 0x%02X", display_address());
     add_line("SDA: GPIO%d", BOARD_SDA);
     add_line("SCL: GPIO%d", BOARD_SCL);
+#if BOARD_INPUT == INPUT_ENCODER
+    add_line("Enc CLK: GPIO%d", BOARD_ENC_CLK);
+    add_line("Enc DT: GPIO%d", BOARD_ENC_DT);
+    add_line("Enc SW: GPIO%d", BOARD_ENC_SW);
+    add_line("Encoder: active LOW");
+    add_line("Module 10k pullups");
+#else
     add_line("UP: GPIO%d", BOARD_UP);
     add_line("DOWN: GPIO%d", BOARD_DOWN);
     add_line("OK: GPIO%d", BOARD_OK);
     add_line("Buttons: active LOW");
     add_line("10k external pullups");
+#endif
     add_line("PHY: LAN8720A addr %d", BOARD_ETH_PHY_ADDRESS);
     add_line("MDC: GPIO%d", BOARD_ETH_MDC);
     add_line("MDIO: GPIO%d", BOARD_ETH_MDIO);
